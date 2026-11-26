@@ -20,10 +20,16 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
             .authenticationProvider(authenticationProvider)
-            .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/register").permitAll()
-                .anyRequest().authenticated()
-            )
+
+.authorizeHttpRequests(auth -> auth
+    .requestMatchers(
+        "/api/auth/register",
+        "/api/auth/login"
+    ).permitAll()
+    .anyRequest().authenticated()
+)
+
+            
             .httpBasic(Customizer.withDefaults())
             .formLogin(form -> form.disable());
 
